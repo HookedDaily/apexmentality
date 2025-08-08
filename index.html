@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Mentality - Unleash Your Dominance</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Bebas Neue for headlines, Lato for body -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for fonts and accent color */
+        body {
+            font-family: 'Lato', sans-serif; /* Body text font */
+            background-color: #1a1a1a; /* Deep charcoal gray/black foundation */
+            color: #e0e0e0; /* Light gray for general text for contrast */
+        }
+        .font-bebas-neue {
+            font-family: 'Bebas Neue', sans-serif; /* Headline font */
+        }
+        .text-bold-orange {
+            color: #FF8C00; /* Deep, bold orange accent color */
+        }
+        .bg-bold-orange {
+            background-color: #FF8C00; /* Deep, bold orange accent for backgrounds */
+        }
+        .border-bold-orange {
+            border-color: #FF8C00; /* Deep, bold orange accent for borders */
+        }
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #2a2a2a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #555;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #777;
+        }
+
+        /* Ensure the body has enough height for scrolling to test the progress bar */
+        html, body {
+            min-height: 100vh;
+        }
+
+        /* Initial state for fade-in items */
+        .fade-in-item {
+            opacity: 0;
+            transform: translateY(50px); /* Start further below its final position for a more pronounced "float up" */
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out; /* Longer, smoother transition */
+        }
+
+        /* State when item is visible */
+        .fade-in-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Vertical progress bar fill from top */
+        #verticalProgressBarFill {
+            position: absolute;
+            top: 0; /* Ensures the fill starts from the top */
+            width: 100%;
+            height: 0%; /* Initial height */
+            background-color: #FF8C00;
+            border-radius: 9999px; /* Rounded corners */
+            transition: height 0.1s ease-out; /* Smooth transition for width changes */
+        }
+
+        /* Styles for the numbered indicators */
+        .progress-number {
+            transition: color 0.3s ease-in-out; /* Smooth color transition */
+            font-size: 2.5rem; /* Slightly larger numbers */
+            color: #FFFFFF; /* White color for numbers */
+            /* Removed background-color to make it transparent */
+            padding: 0 0; /* Removed padding */
+            z-index: 20; /* Ensure numbers are above the bar */
+            left: 50%; /* Center horizontally */
+            transform: translate(-50%, -50%); /* Adjust for centering based on its own size */
+            white-space: nowrap; /* Prevent numbers from wrapping */
+            text-shadow: 0 0 5px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.6); /* Subtle shadow for readability */
+        }
+        .progress-number.active {
+            color: #FF8C00; /* Bold orange when active */
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center py-12 px-8 lg:px-16">
+
+    <!-- Main Container -->
+    <div class="w-full space-y-12 bg-gray-900 p-8 sm:p-10 rounded-xl shadow-2xl border border-gray-800">
+
+        <!-- Header/Logo Section -->
+        <header class="text-center">
+            <h1 class="font-bebas-neue text-5xl sm:text-6xl font-extrabold text-bold-orange uppercase tracking-wider leading-tight">
+                Apex Mentality
+            </h1>
+            <p class="mt-4 text-xl sm:text-2xl text-gray-300 font-bold">
+                Forge Your Empire. Master Your Life.
+            </p>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="text-center mt-10">
+            <h2 class="font-bebas-neue text-4xl sm:text-5xl font-bold text-gray-100 leading-tight">
+                Ready to Change Your Life? It's About Time.
+            </h2>
+            <p class="mt-6 text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto">
+                Not a fake "influencer" in a rented Lambo selling you a dream. This is the <strong>unfiltered truth</strong> to peak male performance.
+                <strong>Raw strategies</strong> for discipline, wealth, strength, and unwavering confidence.
+                No excuses. Just the <strong>actionable blueprint</strong> to build the life you were meant to dominate. Completely free. No excuse. Start today.
+            </p>
+        </section>
+
+        <!-- Call to Action (Mailing List & PDF Farming) -->
+        <section class="mt-12 bg-gray-800 p-6 sm:p-8 rounded-lg shadow-inner border border-gray-700">
+            <h3 class="font-bebas-neue text-3xl sm:text-4xl font-bold text-bold-orange text-center leading-tight">
+                Claim Your Apex Blueprint.
+            </h3>
+            <p class="mt-4 text-center text-lg text-gray-300">
+                Stop wasting time. Seize the foundational blueprint to <strong>dominate your mind, body, and finances</strong>.
+                Enter your email. Get the <strong>unfiltered truth</strong>. Instantly.
+            </p>
+
+            <form class="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <input
+                    type="email"
+                    placeholder="Enter your email address"
+                    class="flex-grow w-full sm:w-auto px-5 py-3 rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-bold-orange focus:border-transparent transition duration-300 ease-in-out text-lg border border-gray-600"
+                    required
+                >
+                <button
+                    type="submit"
+                    class="w-full sm:w-auto px-8 py-3 bg-bold-orange text-gray-900 font-bebas-neue text-xl uppercase rounded-lg shadow-lg hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-700 focus:ring-offset-2 focus:ring-offset-gray-900 transition duration-300 ease-in-out transform hover:scale-105 active:scale-95 border border-orange-700"
+                >
+                    Get the Blueprint
+                </button>
+            </form>
+            <p class="mt-4 text-sm text-center text-gray-500">
+                Your privacy is paramount. We will never share your email.
+            </p>
+        </section>
+
+        <!-- What You'll Master Section - with vertical progress bar -->
+        <section class="mt-12 mastery-section">
+            <h3 class="font-bebas-neue text-3xl sm:text-4xl font-bold text-gray-100 text-center mb-8 leading-tight">
+                What You'll Master with Apex Mentality:
+            </h3>
+
+            <!-- Wrapper for content and vertical bar -->
+            <div class="relative md:flex md:justify-center">
+                <!-- Vertical Progress Bar Container -->
+                <div class="absolute top-0 bottom-0 left-1/2 transform -translate-x-1/2 w-1 bg-gray-700 rounded-full hidden md:block" id="verticalProgressBar">
+                    <!-- The actual filling bar -->
+                    <div id="verticalProgressBarFill"></div>
+                    <!-- Number indicators -->
+                    <div class="progress-number absolute font-bebas-neue" style="top: 0%;" data-section-index="0">01</div>
+                    <div class="progress-number absolute font-bebas-neue" style="top: 16.66%;" data-section-index="1">02</div>
+                    <div class="progress-number absolute font-bebas-neue" style="top: 33.33%;" data-section-index="2">03</div>
+                    <div class="progress-number absolute font-bebas-neue" style="top: 50%;" data-section-index="3">04</div>
+                    <div class="progress-number absolute font-bebas-neue" style="top: 66.66%;" data-section-index="4">05</div>
+                    <div class="progress-number absolute font-bebas-neue" style="top: 83.33%;" data-section-index="5">06</div>
+                </div>
+
+                <!-- Content blocks - now alternating left/right -->
+                <div class="flex flex-col w-full relative z-10">
+                    <!-- Item 1: Unbreakable Discipline (Right aligned) -->
+                    <div class="fade-in-item w-full md:w-1/2 md:ml-[50%] md:pl-16 md:text-left mb-48" data-section-index="0">
+                        <h4 class="font-bebas-neue text-2xl font-bold text-bold-orange mb-2">Unbreakable Discipline</h4>
+                        <p class="text-gray-300 text-lg">
+                            Forge an <strong>unbreakable will</strong>. Eliminate weakness. Master the systems for <strong>relentless action</strong> and <strong>unyielding focus</strong>. This isn't about fleeting motivation, but about cultivating a deep-seated, unwavering commitment to your objectives. Learn to cut through distractions, conquer procrastination, and channel your energy into consistent, high-impact efforts that yield tangible results. Your goals are not just aspirations; they are non-negotiable outcomes.
+                        </p>
+                    </div>
+                    <!-- Item 2: Peak Physical Performance (Left aligned) -->
+                    <div class="fade-in-item w-full md:w-1/2 md:mr-[50%] md:pr-16 md:text-right mb-48" data-section-index="1">
+                        <h4 class="font-bebas-neue text-2xl font-bold text-bold-orange mb-2">Peak Physical Performance</h4>
+                        <p class="text-gray-300 text-lg">
+                            Optimize your body for <strong>raw power, endurance, and commanding presence</strong>. Cut through the endless noise of the fitness industry to get the <strong>brutal truth</strong> on effective training, nutrition, and recovery. No fads, no wasted effort – just direct, actionable strategies that will transform your physique and elevate your physical capabilities to their absolute peak. Your body will become a testament to your discipline.
+                        </p>
+                    </div>
+                    <!-- Item 3: Financial Dominance (Right aligned) -->
+                    <div class="fade-in-item w-full md:w-1/2 md:ml-[50%] md:pl-16 md:text-left mb-48" data-section-index="2">
+                        <h4 class="font-bebas-neue text-2xl font-bold text-bold-orange mb-2">Financial Dominance</h4>
+                        <p class="text-gray-300 text-lg">
+                            Understand the <strong>unspoken rules of wealth</strong>. Money is a tool, and we teach you how to wield it with precision. Master the principles of business acumen, strategic investments, and intelligent asset allocation. This isn't about getting rich quick; it's about building a robust, sustainable financial empire, brick by brick. Secure your financial future and leverage your resources for ultimate freedom and influence.
+                        </p>
+                    </div>
+                    <!-- Item 4: Masterful Relationships (Left aligned) -->
+                    <div class="fade-in-item w-full md:w-1/2 md:mr-[50%] md:pr-16 md:text-right mb-48" data-section-index="3">
+                        <h4 class="font-bebas-neue text-2xl font-bold text-bold-orange mb-2">Masterful Relationships</h4>
+                        <p class="text-gray-300 text-lg">
+                            Navigate social dynamics with <strong>absolute confidence</strong>. Forge <strong>powerful alliances</strong> and command respect in every room you enter. Learn the art of influence, communication, and leadership in all your interactions – personal or professional. This is about understanding human psychology, building genuine connections that serve your ascent, and ensuring your presence is always felt and respected.
+                        </p>
+                    </div>
+                    <!-- Item 5: Unleash Your Inner Beast (Right aligned) -->
+                    <div class="fade-in-item w-full md:w-1/2 md:ml-[50%] md:pl-16 md:text-left mb-48" data-section-index="4">
+                        <h4 class="font-bebas-neue text-2xl font-bold text-bold-orange mb-2">Unleash Your Inner Beast</h4>
+                        <p class="text-gray-300 text-lg">
+                            Beyond the core pillars, Apex Mentality delves into the psychological warfare required to conquer your inner demons. We confront fear, self-doubt, and complacency head-on, providing mental frameworks and exercises to cultivate an indomitable mindset. You will learn to thrive under pressure, embrace discomfort, and transform setbacks into fuel for your relentless progress. This is about forging mental fortitude that makes you unshakeable in the face of adversity.
+                        </p>
+                    </div>
+                    <!-- Item 6: Strategic Vision & Execution (Left aligned) -->
+                    <div class="fade-in-item w-full md:w-1/2 md:mr-[50%] md:pr-16 md:text-right" data-section-index="5">
+                        <h4 class="font-bebas-neue text-2xl font-bold text-bold-orange mb-2">Strategic Vision & Execution</h4>
+                        <p class="text-gray-300 text-lg">
+                            It's not enough to work hard; you must work smart, with a clear, unyielding vision. We teach you how to define your grand objectives, break them down into actionable steps, and execute with precision. This involves mastering time management, ruthless prioritization, and the art of strategic planning to ensure every ounce of your effort contributes directly to your ultimate dominance. Eliminate wasted motion and move with purpose.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Section: Challenge Your Excuses (Gemini API Integration) -->
+        <section class="mt-20 bg-gray-800 p-6 sm:p-8 rounded-lg shadow-inner border border-gray-700">
+            <h3 class="font-bebas-neue text-3xl sm:text-4xl font-bold text-bold-orange text-center leading-tight mb-6">
+                What's Your Excuse?
+            </h3>
+            <p class="mt-4 text-center text-lg text-gray-300 mb-6">
+                No more excuses. Type your biggest obstacle below, let's push you forward.
+            </p>
+
+            <div class="flex flex-col gap-4">
+                <textarea
+                    id="excuseInput"
+                    rows="4"
+                    placeholder="E.g., 'I don't have enough time to go to the gym.'"
+                    class="w-full px-5 py-3 rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-bold-orange focus:border-transparent transition duration-300 ease-in-out text-lg border border-gray-600"
+                ></textarea>
+                <button
+                    id="challengeButton"
+                    class="w-full px-8 py-3 bg-bold-orange text-gray-900 font-bebas-neue text-xl uppercase rounded-lg shadow-lg hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-700 focus:ring-offset-2 focus:ring-offset-gray-900 transition duration-300 ease-in-out transform hover:scale-105 active:scale-95 border border-orange-700"
+                >
+                    Challenge My Excuse
+                </button>
+                <div id="responseDisplay" class="mt-4 p-4 bg-gray-700 rounded-lg text-gray-200 text-lg italic hidden">
+                    <!-- LLM response will be displayed here -->
+                </div>
+                <div id="loadingIndicator" class="mt-4 text-center text-bold-orange text-lg hidden">
+                    Challenging your excuse...
+                </div>
+            </div>
+        </section>
+
+        <!-- New CTA Section at the bottom -->
+        <section class="mt-20 bg-gray-800 p-6 sm:p-8 rounded-lg shadow-inner border border-gray-700 text-center">
+            <h3 class="font-bebas-neue text-3xl sm:text-4xl font-bold text-bold-orange leading-tight mb-4">
+                Ready for Unrivaled Growth?
+            </h3>
+            <p class="text-lg text-gray-300 mb-6">
+                Join the ranks of men who refuse to settle. Your journey to the apex starts now.
+            </p>
+            <form class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <input
+                    type="email"
+                    placeholder="Enter your email address"
+                    class="flex-grow w-full sm:w-auto px-5 py-3 rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-bold-orange focus:border-transparent transition duration-300 ease-in-out text-lg border border-gray-600"
+                    required
+                >
+                <button
+                    type="submit"
+                    class="w-full sm:w-auto px-8 py-3 bg-bold-orange text-gray-900 font-bebas-neue text-xl uppercase rounded-lg shadow-lg hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-700 focus:ring-offset-2 focus:ring-offset-gray-900 transition duration-300 ease-in-out transform hover:scale-105 active:scale-95 border border-orange-700"
+                >
+                    Join the Apex
+                </button>
+            </form>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-500 text-sm">
+            <p>&copy; 2025 Apex Mentality. All Rights Reserved. Forge Your Empire.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Get the mastery section and the vertical progress bar fill element
+        const masterySection = document.querySelector('.mastery-section');
+        const verticalProgressBarFill = document.getElementById('verticalProgressBarFill');
+        const fadeInItems = document.querySelectorAll('.fade-in-item');
+        const progressNumbers = document.querySelectorAll('.progress-number');
+
+        // Gemini API elements
+        const excuseInput = document.getElementById('excuseInput');
+        const challengeButton = document.getElementById('challengeButton');
+        const responseDisplay = document.getElementById('responseDisplay');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+
+        /**
+         * Updates the height of the vertical progress bar based on scroll position within the mastery section.
+         * The bar fills from top to bottom.
+         */
+        function updateVerticalProgressBar() {
+            if (!masterySection || !verticalProgressBarFill) {
+                console.error("Mastery section or vertical progress bar fill element not found.");
+                return;
+            }
+
+            // Get the bounding rectangle of the mastery section relative to the viewport
+            const rect = masterySection.getBoundingClientRect();
+            const viewportHeight = window.innerHeight;
+
+            // Calculate the scroll progress for the section
+            const scrolledIntoView = viewportHeight - rect.top;
+            const totalScrollableDistance = masterySection.offsetHeight + viewportHeight;
+            let progressPercentage = (scrolledIntoView / totalScrollableDistance) * 100;
+            progressPercentage = Math.max(0, Math.min(100, progressPercentage));
+
+            verticalProgressBarFill.style.height = progressPercentage + '%';
+        }
+
+        // Intersection Observer for fade-in effects and number highlighting
+        const observerOptions = {
+            root: null, // relative to the viewport
+            rootMargin: '0px',
+            threshold: 0.1 // Trigger when 10% of the item is visible
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            const viewportHeight = window.innerHeight;
+            entries.forEach(entry => {
+                const index = entry.target.dataset.sectionIndex;
+                const correspondingNumber = document.querySelector(`.progress-number[data-section-index="${index}"]`);
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    if (correspondingNumber) {
+                        correspondingNumber.classList.add('active');
+                    }
+                } else {
+                    // Only remove 'active' class if the element is completely out of view
+                    if (correspondingNumber && (entry.boundingClientRect.top > viewportHeight || entry.boundingClientRect.bottom < 0)) {
+                        correspondingNumber.classList.remove('active');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe each fade-in item
+        fadeInItems.forEach(item => {
+            observer.observe(item);
+        });
+
+        // Add event listeners for scroll and resize events for the progress bar
+        window.addEventListener('scroll', updateVerticalProgressBar);
+        window.addEventListener('resize', updateVerticalProgressBar);
+
+        // Call updateProgressBar once on load to set the initial state
+        window.addEventListener('load', updateVerticalProgressBar);
+
+        // Gemini API Integration Logic
+        challengeButton.addEventListener('click', async () => {
+            const userExcuse = excuseInput.value.trim();
+            if (!userExcuse) {
+                responseDisplay.textContent = "Enter an excuse to challenge it.";
+                responseDisplay.classList.remove('hidden');
+                return;
+            }
+
+            loadingIndicator.classList.remove('hidden');
+            responseDisplay.classList.add('hidden');
+            responseDisplay.textContent = ''; // Clear previous response
+
+            let chatHistory = [];
+            chatHistory.push({ role: "user", parts: [{ text: `You are an unapologetic coach for young male adults focused on self-improvement and peak performance. Your tone is direct, firm, motivating, and demands action without accepting excuses. You understand initial struggles but will not tolerate laziness.
+
+            The user has provided an excuse. Your task is to provide a direct, no-nonsense counter-argument or a firm motivational push to dismantle their excuse and compel them to action. Keep your response concise, powerful, and in line with the "Apex Mentality" brand voice.
+
+            User's excuse: "${userExcuse}"` }] });
+
+            const payload = { contents: chatHistory };
+            const apiKey = ""; // Canvas will automatically provide this at runtime
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+            // Exponential backoff for API calls
+            const maxRetries = 3;
+            let retries = 0;
+            let delay = 1000; // 1 second
+
+            while (retries < maxRetries) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        if (response.status === 429) { // Too Many Requests
+                            throw new Error('Rate limit exceeded. Retrying...');
+                        }
+                        throw new Error(`API error: ${response.status} ${response.statusText}`);
+                    }
+
+                    const result = await response.json();
+
+                    if (result.candidates && result.candidates.length > 0 &&
+                        result.candidates[0].content && result.candidates[0].content.parts &&
+                        result.candidates[0].content.parts.length > 0) {
+                        const text = result.candidates[0].content.parts[0].text;
+                        responseDisplay.textContent = text;
+                        responseDisplay.classList.remove('hidden');
+                    } else {
+                        responseDisplay.textContent = "Failed to get a response. Try again.";
+                        responseDisplay.classList.remove('hidden');
+                    }
+                    break; // Exit loop on success
+
+                } catch (error) {
+                    console.error("Error calling Gemini API:", error);
+                    retries++;
+                    if (retries < maxRetries) {
+                        await new Promise(res => setTimeout(res, delay));
+                        delay *= 2; // Double the delay for the next retry
+                    } else {
+                        responseDisplay.textContent = `Error: ${error.message}. Please try again later.`;
+                    }
+                } finally {
+                    loadingIndicator.classList.add('hidden');
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
